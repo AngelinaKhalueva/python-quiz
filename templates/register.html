@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-wrap">
+    <div class="card auth-card">
+
+        <div class="auth-head">
+            <div class="auth-icon">✨</div>
+            <h1>Создать аккаунт</h1>
+            <p>Присоединяйся к AI Quiz и соревнуйся в лидерборде.</p>
+        </div>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Логин"
+                required
+            >
+
+            <input
+                type="text"
+                name="display_name"
+                placeholder="Имя"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+            >
+
+            <input
+                type="password"
+                name="confirm"
+                placeholder="Подтвердите пароль"
+                required
+            >
+
+            <button type="submit">
+                Зарегистрироваться
+            </button>
+
+        </form>
+
+        <div class="auth-foot">
+            Уже есть аккаунт?
+            <a href="{{ url_for('login') }}">Войти</a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.auth-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 40px;
+}
+
+.auth-head {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(255, 93, 205, 0.15), rgba(124, 92, 255, 0.15));
+    border: 1px solid rgba(255, 93, 205, 0.3);
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.auth-head h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.auth-foot {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-mute);
+    font-size: 14px;
+}
+
+.auth-foot a {
+    color: var(--primary-2);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.auth-foot a:hover {
+    text-decoration: underline;
+}
+</style>
+
+{% endblock %}

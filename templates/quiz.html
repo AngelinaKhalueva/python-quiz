@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="quiz-head">
+    <span class="badge">🧠 AI Quiz</span>
+    <h1>Викторина</h1>
+    <p>Выбери правильный ответ. У тебя одна попытка на каждый вопрос.</p>
+</div>
+
+<div class="quiz-box">
+
+    <div class="quiz-meta">
+        <span class="quiz-tag">Вопрос</span>
+        <span class="quiz-score-mini">⭐ <span id="score-mini">{{ current_user.total_score }}</span></span>
+    </div>
+
+    <h2 id="question">
+        Загрузка вопроса...
+    </h2>
+
+    <div class="answers" id="answers"></div>
+
+    <p id="result"></p>
+
+    <h3>
+        <span class="score-label">Твой счёт</span>
+        <span id="score">
+            {{ current_user.total_score }}
+        </span>
+    </h3>
+
+</div>
+
+<style>
+.quiz-head {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.quiz-head .badge {
+    display: inline-block;
+    padding: 7px 16px;
+    background: rgba(25, 211, 197, 0.12);
+    border: 1px solid rgba(25, 211, 197, 0.35);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #9af2e8;
+    margin-bottom: 16px;
+}
+
+.quiz-head p {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.quiz-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: rgba(124, 92, 255, 0.15);
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c8b9ff;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.quiz-score-mini {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--yellow);
+    font-size: 16px;
+}
+
+.score-label {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+}
+</style>
+
+<script>
+
+let currentQuestion = null
+
+let answered = false
+
+async function loadQuestion(){
+
+    answered = false
+
+    document.getElementById('result')
+    .innerText = ''
+
+    const response =
+        await fetch('/get_question')
+
+    const data =
+        await response.json()
+
+    // ВИКТОРИНА ЗАКОНЧИЛАСЬ
+
+    if(data.finished){
+
+        document.getElementById('question')
+        .innerText = data.message
+
+        document.getElementById('answers')
+        .innerHTML = ''
+
+        return
+    }
+
+    currentQuestion = data
+
+    document.getElementById('question')
+    .innerText = data.question
+
+    const answers =
+        document.getElementById('answers')
+
+    answers.innerHTML = ''
+
+    data.options.forEach((option, index)=>{
+
+        const button =
+            document.createElement('button')
+
+        button.className =
+            'answer-btn'
+
+        button.innerText =
+            option
+
+        button.onclick =
+            ()=>submitAnswer(index + 1, button)
+
+        answers.appendChild(button)
+    })
+}
+
+async function submitAnswer(selected, clickedButton){
+
+    if(answered) return
+    answered = true
+
+    const buttons =
+        document.querySelectorAll('.answer-btn')
+
+    buttons.forEach(btn=>{
+        btn.disabled = true
+    })
+
+    const response =
+        await fetch('/submit_answer',{
+
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+
+                question_id:
+                    currentQuestion.id,
+
+                selected:selected
+            })
+        })
+
+    const data =
+        await response.json()
+
+    if(data.correct){
+
+        clickedButton.classList.add('correct')
+
+        document.getElementById('result')
+        .innerText = '✓ Верно!'
+        document.getElementById('result').style.color = '#2ee6a6'
+
+    }else{
+
+        clickedButton.classList.add('wrong')
+
+        document.getElementById('result')
+        .innerText = '✗ Неверно!'
+        document.getElementById('result').style.color = '#ff5b6e'
+    }
+
+    document.getElementById('score')
+    .innerText = data.score
+
+    const mini = document.getElementById('score-mini')
+    if (mini) mini.innerText = data.score
+
+    setTimeout(()=>{
+
+        loadQuestion()
+
+    }, 700)
+}
+
+loadQuestion()
+
+</script>
+
+{% endblock %}

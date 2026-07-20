@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card hero">
+    <span class="badge">✨ AI-powered викторина</span>
+
+    <h1>Проверь свои знания<br>в мире <span class="grad-text">искусственного интеллекта</span></h1>
+
+    <p class="hero-lead">
+        Викторина по искусственному интеллекту, Python и современным AI технологиям.
+        Соревнуйся с другими игроками и поднимайся в лидерборде.
+    </p>
+
+    <div class="hero-stats">
+        <div class="stat">
+            <div class="stat-value">100+</div>
+            <div class="stat-label">Вопросов</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">AI</div>
+            <div class="stat-label">Тематика</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">🏆</div>
+            <div class="stat-label">Лидерборд</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+
+    <h2>🌤️ Погода</h2>
+    <p style="margin-bottom: 18px;">Узнай прогноз перед игрой — введи название города.</p>
+
+    <form id="weather-form">
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Введите город"
+            required
+        >
+
+        <button type="submit">
+            Получить прогноз
+        </button>
+
+    </form>
+
+    <div id="weather-result"></div>
+
+</div>
+
+<style>
+.hero {
+    text-align: center;
+    padding: 56px 36px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 16px;
+    background: rgba(124, 92, 255, 0.15);
+    border: 1px solid rgba(124, 92, 255, 0.35);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #c8b9ff;
+    margin-bottom: 22px;
+    letter-spacing: 0.02em;
+}
+
+.grad-text {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-lead {
+    max-width: 620px;
+    margin: 14px auto 36px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+}
+</style>
+
+<script>
+
+document
+.getElementById('weather-form')
+.addEventListener('submit', async (e) => {
+
+    e.preventDefault();
+
+    const city = document.getElementById('city').value;
+
+    const response = await fetch('/weather', {
+        method: 'POST',
+
+        headers: {
+            'Content-Type':
+            'application/x-www-form-urlencoded'
+        },
+
+        body: `city=${city}`
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+
+        document.getElementById('weather-result')
+        .innerHTML = `<p>${data.error}</p>`;
+
+        return;
+    }
+
+    let html = `
+        <table>
+
+            <tr>
+                <th>День</th>
+                <th>Дата</th>
+                <th>Днем</th>
+                <th>Ночью</th>
+            </tr>
+    `;
+
+    data.forEach(day => {
+
+        html += `
+            <tr>
+                <td>${day.day_name}</td>
+                <td>${day.date}</td>
+                <td>${day.temp_day}°C</td>
+                <td>${day.temp_night}°C</td>
+            </tr>
+        `;
+    });
+
+    html += '</table>';
+
+    document
+    .getElementById('weather-result')
+    .innerHTML = html;
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+<div class="bg-grid"></div>
+
+<header class="header">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">AI <span class="logo-accent">QUIZ</span></span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Главная</a>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('quiz') }}">Викторина</a>
+            <a href="{{ url_for('leaderboard') }}">Лидерборд</a>
+            <a href="{{ url_for('logout') }}" class="nav-cta">Выход</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Вход</a>
+            <a href="{{ url_for('register') }}" class="nav-cta">Регистрация</a>
+        {% endif %}
+    </nav>
+
+</header>
+
+<main class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="flash">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer class="footer">
+    <span>Developed by <strong>Angelina</strong></span>
+    <span class="footer-dot">•</span>
+    <span>Flask AI Quiz</span>
+</footer>
+
+</body>
+</html>

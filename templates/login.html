@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-wrap">
+    <div class="card auth-card">
+
+        <div class="auth-head">
+            <div class="auth-icon">🔐</div>
+            <h1>С возвращением</h1>
+            <p>Войди в аккаунт, чтобы продолжить викторину.</p>
+        </div>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Логин"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+            >
+
+            <button type="submit">
+                Войти
+            </button>
+
+        </form>
+
+        <div class="auth-foot">
+            Нет аккаунта?
+            <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.auth-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 40px;
+}
+
+.auth-head {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    background: rgba(124, 92, 255, 0.12);
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.auth-head h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.auth-foot {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-mute);
+    font-size: 14px;
+}
+
+.auth-foot a {
+    color: var(--primary-2);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.auth-foot a:hover {
+    text-decoration: underline;
+}
+</style>
+
+{% endblock %}
